@@ -157,14 +157,14 @@
     <div>
       <label>معامل انبعاث الشبكة <span class="u">(kgCO₂e/kWh)</span></label>
       <select id="ef">
-        <option value="0.38086" selected>0.38086 — EEHC 2024/25 (المؤشر الرسمي المصري)</option>
+        <option value="0.3803" selected>0.3803 — EEHC 2023/24 (مؤشر المحطات الحرارية، من تقرير 2024/25)</option>
         <option value="0.55891">0.55891 — Ember 2025 (CO₂e، مزيج التوليد)</option>
         <option value="0.411">0.411 — IFI v3.0 (Operating Margin)</option>
         <option value="0.483">0.483 — IFI v3.0 (Build Margin)</option>
         <option value="0">0 — إدخال يدوي</option>
       </select>
       <div style="font-size:.8rem;opacity:.8;margin-top:6px;line-height:1.7">الرسمي (EEHC): CO₂ فقط · حدود التوليد · سنة مالية يوليو–يونيو. Ember: CO₂e · محسوب من مزيج التوليد · سنة ميلادية. الفرق بينهما حدود ومنهجية، لا خطأ في أحدهما.</div>
-      <input type="number" id="efManual" value="0.38086" min="0" step="0.001" style="margin-top:8px">
+      <input type="number" id="efManual" value="0.3803" min="0" step="0.001" style="margin-top:8px">
     </div>
     <div>
       <label>سعر الكربون (اختياري) <span class="u">(EGP/tCO₂e)</span></label>
@@ -259,8 +259,8 @@ Payback      = Capex / Cost_saved                          [yr]</pre>
     <tbody>
       <tr>
         <td>معامل انبعاث شبكة الكهرباء (مصر) — الافتراضي</td>
-        <td class="mono">0.38086 kgCO₂/kWh</td>
-        <td class="src">EEHC Annual Report 2024/25, p.30 — مؤشر مطبوع · CO₂ فقط · حدود التوليد · سنة مالية يوليو–يونيو · توليد 240,091 GWh</td>
+        <td class="mono">0.3803 kgCO₂/kWh</td>
+        <td class="src">EEHC Annual Report 2024/25 — مؤشر المحطات الحرارية المطبوع: 380.3 ton CO2/GWh لسنة 2023/2024 · CO₂ فقط · حدود التوليد · سنة مالية يوليو–يونيو · (رقم 2024/25 = 0.38086 مش متحقق بصريًا)</td>
         <td><span class="ok">متحقق</span></td>
       </tr>
       <tr>
@@ -269,7 +269,7 @@ Payback      = Capex / Cost_saved                          [yr]</pre>
         <td class="src">Ember Yearly Electricity Data (2025) — CO₂e · مزيج التوليد · سنة ميلادية<br><a href="https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv">ملف Ember الأصلي</a></td>
         <td><span class="ok">متحقق</span></td>
       </tr>
-      <tr><td colspan="4" class="src"><b>تصحيح 1 يناير 2027:</b> الافتراضي كان 0.55891 (Ember). بقى 0.38086 (المؤشر الرسمي المصري) لأن مشروع الماجستير اتبنى عليه ولأن الجهات المصرية بتحاسب عليه؛ وEmber فضل خيار مقارنة مسمّى. الأمثلة اللي اتحسبت بـ0.55891 بتتحوّل على مراحل، وكل صفحة متأثرة عليها سطر تصحيح.</td></tr>
+      <tr><td colspan="4" class="src"><b>تصحيح 1 يناير 2027:</b> الافتراضي كان 0.55891 (Ember). بقى 0.3803 (المؤشر الرسمي المصري) لأن مشروع الماجستير اتبنى عليه ولأن الجهات المصرية بتحاسب عليه؛ وEmber فضل خيار مقارنة مسمّى. الأمثلة اللي اتحسبت بـ0.55891 بتتحوّل على مراحل، وكل صفحة متأثرة عليها سطر تصحيح.</td></tr>
       <tr>
         <td>معاملات الشبكة البديلة</td>
         <td class="mono">0.411 / 0.483</td>
