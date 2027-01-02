@@ -207,3 +207,22 @@ html{scroll-behavior:smooth}
 .sref{font-size:.74rem;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--green)}
 .sref:hover{background:rgba(11,93,67,.08);text-decoration:none}
 [data-theme="dark"] .sref{border-color:var(--line)}
+
+/* نماذج الحاسبات */
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 18px;margin:6px 0 0}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:.88rem;color:var(--grey)}
+.field .u{font-size:.78rem;opacity:.8}
+.field input,.field select{font:inherit;font-size:.95rem;padding:9px 12px;border:1px solid var(--line);
+  border-radius:9px;background:#fff;color:var(--ink);width:100%}
+[data-theme="dark"] .field input,[data-theme="dark"] .field select{background:#0e1815;color:var(--ink)}
+.field input:focus,.field select:focus{outline:2px solid rgba(11,93,67,.35);outline-offset:1px}
+.panel{border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 20px;background:var(--paper)}
+.panel h2{font-size:1.12rem;margin:0 0 14px;display:flex;align-items:center;gap:9px}
+.panel h2 .n{width:26px;height:26px;border-radius:8px;background:var(--green);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+#matTable{width:100%;border-collapse:collapse;font-size:.9rem}
+#matTable th,#matTable td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right}
+#matTable input,#matTable select{font:inherit;font-size:.88rem;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
+[data-theme="dark"] #matTable input,[data-theme="dark"] #matTable select{background:#0e1815;color:var(--ink)}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}

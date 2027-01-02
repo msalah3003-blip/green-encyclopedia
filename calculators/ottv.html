@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>حاسبة OTTV — موسوعة المباني الخضراء</title>
-<link rel="stylesheet" href="../assets/site.css?v=20270102c">
+<link rel="stylesheet" href="../assets/site.css?v=20270102d">
 </head>
 <body>
 <header class="topbar"><div class="wrap bar">
@@ -28,7 +28,7 @@
     <div class="field"><label>فرق حرارة الزجاج ΔT <span class="u">(K)</span></label><input type="number" id="dt" value="8" min="0" step="0.5"></div>
     <div class="field"><label>الإشعاع الشمسي SF <span class="u">(W/m²)</span></label><input type="number" id="sf" value="180" min="0" step="5"></div>
   </div>
-  <p class="muted" style="margin:10px 0 0">TDeq وΔT وSF قيم مناخية — **الافتراضات هنا توضيحية ومكتوب عليها «مش متحقق»**؛ استبدلها بقيم الكود أو ملف المناخ للموقع. U_w الافتراضي 0.507 مأخوذ من حاسبة العزل في هذا الموقع.</p>
+  <p class="muted" style="margin:10px 0 0">TDeq وΔT وSF قيم مناخية — الافتراضات هنا توضيحية ومكتوب عليها «مش متحقق»؛ استبدلها بقيم الكود أو ملف المناخ للموقع. U_w الافتراضي 0.507 مأخوذ من حاسبة العزل في هذا الموقع.</p>
 </section>
 
 <section class="panel">
@@ -57,7 +57,7 @@
 </section>
 </main>
 <footer><div class="wrap foot"><div class="fcol"><b>موسوعة المباني الخضراء</b><p>كل رقم بمصدره. ما لم يُتحقق مكتوب «مش متحقق».</p></div></div></footer>
-<script src="../assets/site.js?v=20270102c" defer></script>
+<script src="../assets/site.js?v=20270102d" defer></script>
 <script>
 function num(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
 function calc(){
@@ -67,7 +67,7 @@ function calc(){
   var ottv=a0>0?(cWall+cCond+cSol)/a0:0;
   var wwr=a0>0?100*ag/a0:0;
   var load=ottv*a0/1000;
-  var gshare=ottv>0?100*(cCond+cSol)/ottv:0;
+  var gshare=(cWall+cCond+cSol)>0?100*(cCond+cSol)/(cWall+cCond+cSol):0;
   document.getElementById('ottv').textContent=ottv.toFixed(1);
   document.getElementById('wwr').textContent=wwr.toFixed(1);
   document.getElementById('load').textContent=load.toFixed(2);
