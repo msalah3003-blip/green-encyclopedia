@@ -202,9 +202,14 @@
       rows.push([8,"x الموفَّر (اللي بيحكم التصميم)","x_prov = A_s,prov·f_yd ÷ (0.8·b·f_cd)",f(xp,1),"mm"]);
       rows.push([9,"مقاومة المقطع بالحديد الموفَّر","M_Rd = A_s,prov·f_yd·(d − 0.4·x_prov)",f(MRd,1),"kN·m"]);
       rows.push([10,"عدد الأسياخ","n = A_s ÷ (π·d_b²/4)",nbars+" × Ø"+db,"—"]);
-      rows.push([10.1,"أقصى أسياخ في صف واحد","m_max = (العرض المتاح + الخلوص) ÷ (d_b + الخلوص)",mmax,"سيخ"]);
-      rows.push([10.2,"عدد الطبقات","طبقة واحدة لو n ≤ m_max، وإلا طبقتين",(layers===99?"مش داخل":layers),"طبقة"]);
-      rows.push([10.3,"الخلوص الصافي بين الأسياخ","s = (العرض المتاح − n·d_b) ÷ (n−1)",(layers===1?f(clearSp,1):"—"),"mm");
+      var layTxt = "طبقة واحدة";
+      if(layers===2){ layTxt = "طبقتين"; }
+      if(layers===99){ layTxt = "مش داخل"; }
+      var clearTxt = "—";
+      if(layers===1 && isFinite(clearSp)){ clearTxt = f(clearSp,1); }
+      rows.push([10.1,"أقصى أسياخ في صف واحد","m_max = (العرض المتاح + الخلوص) ÷ (d_b + الخلوص)",String(mmax),"سيخ"]);
+      rows.push([10.2,"عدد الطبقات","طبقة واحدة لو n ≤ m_max",layTxt,"—"]);
+      rows.push([10.3,"الخلوص الصافي بين الأسياخ","s = (العرض المتاح − n·d_b) ÷ (n−1)",clearTxt,"mm"]);
       rows.push([11,"الحديد الموفَّر","A_s,prov = n·π·d_b²/4",f(Asprov,0),"mm²"]);
       rows.push([12,"نسبة التسليح","ρ = A_s,prov ÷ (b·d)",f(rho,2),"%"]); 
       rows.push([13,"x/d الموفَّر (اللي بيحكم)","x/d = x_prov ÷ d",f(xd,3),"—"]);
