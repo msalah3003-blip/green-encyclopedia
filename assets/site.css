@@ -231,3 +231,17 @@ html{scroll-behavior:smooth}
 figure.chart{margin:0;padding:14px 12px 8px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
 figure.chart svg{display:block;max-width:100%;height:auto}
 figure.chart figcaption{margin-top:8px;font-size:.78rem;color:var(--grey);text-align:center}
+
+.diagram .ctall{display:none}
+@media(max-width:480px){
+  .diagram.cardfig{overflow:visible}
+  .diagram.cardfig::before{content:none;display:none}
+  .diagram.cardfig svg{min-width:0;width:100%;max-width:100%}
+  .diagram.cardfig .cwide{display:none}
+  .diagram.cardfig .ctall{display:block}
+}
+
+@media(max-width:700px){
+  figure.chart{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  figure.chart svg{min-width:640px;width:640px;max-width:none}
+}
