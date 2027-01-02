@@ -174,19 +174,20 @@
       var xp=Asprov*fyd/(0.8*b*fcd);
       var MRd=Asprov*fyd*(d-0.4*xp)/1e6;
       var rho=Asprov/(b*d)*100;
-      var xd=x/d;
+      var xd=xp/d;
       rows.push([4,"مقاومة الخرسانة","f_cd (مدخلة)",f(fcd,1),"MPa"]);
       rows.push([5,"إجهاد الحديد","f_yd (مدخلة)",f(fyd,0),"MPa"]);
-      rows.push([6,"عمق محور التعادل","x = A_s·f_yd ÷ (0.8·b·f_cd)",f(x,1),"mm"]);
+      rows.push([6,"x المطلوب (على الحديد المطلوب)","x_req = A_s·f_yd ÷ (0.8·b·f_cd)",f(x,1),"mm"]);
       rows.push([7,"مساحة الحديد المطلوبة","A_s = M_Ed ÷ (f_yd·(d − 0.4x))",f(As,0),"mm²"]);
-      rows.push([8,"مقاومة المقطع (بالحديد الموفَّر)","M_Rd = A_s,prov·f_yd·(d − 0.4x′)",f(MRd,1),"kN·m"]);
-      rows.push([9,"عدد الأسياخ","n = A_s ÷ (π·d_b²/4)",nbars+" × Ø"+db,"—"]);
-      rows.push([10,"الحديد الموفَّر","A_s,prov = n·π·d_b²/4",f(Asprov,0),"mm²"]);
-      rows.push([11,"نسبة التسليح","ρ = A_s,prov ÷ (b·d)",f(rho,2),"%"]); 
-      rows.push([12,"x/d","مؤشر الليونة",f(xd,3),"—"]);
+      rows.push([8,"x الموفَّر (اللي بيحكم التصميم)","x_prov = A_s,prov·f_yd ÷ (0.8·b·f_cd)",f(xp,1),"mm"]);
+      rows.push([9,"مقاومة المقطع بالحديد الموفَّر","M_Rd = A_s,prov·f_yd·(d − 0.4·x_prov)",f(MRd,1),"kN·m"]);
+      rows.push([10,"عدد الأسياخ","n = A_s ÷ (π·d_b²/4)",nbars+" × Ø"+db,"—"]);
+      rows.push([11,"الحديد الموفَّر","A_s,prov = n·π·d_b²/4",f(Asprov,0),"mm²"]);
+      rows.push([12,"نسبة التسليح","ρ = A_s,prov ÷ (b·d)",f(rho,2),"%"]); 
+      rows.push([13,"x/d الموفَّر (اللي بيحكم)","x/d = x_prov ÷ d",f(xd,3),"—"]);
       $("verdict").innerHTML = "التحقق: M_Rd = "+f(MRd,1)+" kN·m مقابل M_Ed = "+f(M,1)+
         " kN·m → "+(MRd>=M?'<span class="ok">المقطع كافي للانحناء</span>':'<span class="no">المقطع مش كافي — كبّر h أو زوّد الحديد</span>')+
-        ". <b>x/d = "+f(xd,3)+"</b> — حد الليونة <b>مش متحقق هنا</b> (لازم يتقرأ من نص الكود).";
+        ". <b>x/d = "+f(xd,3)+"</b> (على x_prov = "+f(xp,1)+" mm، وهو اللي بيحكم التصميم — مش x_req = "+f(x,1)+" mm) — حد الليونة <b>مش متحقق هنا</b> (لازم يتقرأ من نص الكود).";
       drawSection(b,h,c,db,nbars,Asprov);
     }
     if(!ok) $("verdict").innerHTML = '<span class="flag">الحساب موقوف:</span> f_cd وf_yd لازم يجوا من الكود الساري. مش هحسب حديد على مقاومة مخترعة.';
