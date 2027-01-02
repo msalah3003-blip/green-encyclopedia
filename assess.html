@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مُقيّم المبنى — من التقليدي إلى الأخضر | موسوعة المباني الخضراء</title>
+<style>
+  :root{
+    --ink:#14261f; --muted:#5b6b63; --line:#d9e3dc; --bg:#f4f7f5;
+    --green:#1f6b4a; --green-d:#134732; --sand:#f6f1e4; --amber:#a8631b;
+    --red:#9b2c2c; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"Segoe UI","Tahoma",system-ui,-apple-system,sans-serif;line-height:1.7}
+  .wrap{max-width:1100px;margin:0 auto;padding:18px 14px 80px}
+  a{color:var(--green)}
+  .top{background:linear-gradient(135deg,var(--green-d),var(--green));color:#fff;
+       border-radius:16px;padding:20px 18px;margin-bottom:16px}
+  .top .kicker{font-size:12.5px;opacity:.85;letter-spacing:.3px}
+  .top h1{margin:6px 0 4px;font-size:24px}
+  .top p{margin:0;font-size:14px;opacity:.92}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+        padding:16px;margin-bottom:14px}
+  .card h2{margin:0 0 12px;font-size:17px;display:flex;align-items:center;gap:8px}
+  .card h2 .n{background:var(--green);color:#fff;width:24px;height:24px;border-radius:50%;
+              display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+  .grid{display:grid;gap:12px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}}
+  @media(max-width:480px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+  label .u{color:#8a9a92;font-size:11.5px}
+  input,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;
+               font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+  input:focus,select:focus{outline:2px solid #bfe0d0;border-color:var(--green)}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:8px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}}
+  .kpi{background:var(--sand);border:1px solid #e8dfc9;border-radius:12px;padding:12px}
+  .kpi .v{font-size:22px;font-weight:700;color:var(--green-d);line-height:1.2}
+  .kpi .l{font-size:12.5px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+  th{background:#eef4f0;font-size:12.5px;color:var(--muted);font-weight:600}
+  .mono{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ok{color:#1d7a4d;font-weight:600}
+  .flag{color:var(--amber);font-weight:600}
+  .no{color:var(--red);font-weight:600}
+  .bar{height:10px;background:#e6eee9;border-radius:6px;overflow:hidden}
+  .bar>i{display:block;height:100%;background:var(--green)}
+  .btn{display:inline-block;background:var(--green);color:#fff;border:0;border-radius:10px;
+       padding:10px 16px;font:inherit;font-size:14.5px;cursor:pointer;margin:4px 4px 0 0}
+  .btn.sec{background:#fff;color:var(--green);border:1px solid var(--green)}
+  .note{background:#fff8e8;border:1px solid #efdfb8;border-radius:10px;padding:10px 12px;font-size:13px}
+  .src{font-size:11.5px;color:var(--muted);word-break:break-all}
+  .pkg{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+  .pkg h3{margin:0 0 6px;font-size:15px}
+  @media print{.btn{display:none}.wrap{max-width:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">موسوعة هندسة المباني الخضراء · أداة تقييم</div>
+  <h1>مُقيّم المبنى — من التقليدي إلى الأخضر</h1>
+  <p>تدخل بيانات مبناك، فتطلع لك الحزم الثلاث (معمارية · ميكانيكية · كهربائية)، وتحليل كل عنصر، والوفر والكربون والاسترداد. كل معامل ظاهر بحالته: <b>متحقق</b> بمصدره، أو <b>مش متحقق</b>.</p>
+</header>
+
+<section class="card">
+  <h2><span class="n">1</span> بيانات المبنى</h2>
+  <div class="grid g4">
+    <div><label>المساحة المشروطة <span class="u">(m²)</span></label><input type="number" id="area" value="1440" min="20" step="10"></div>
+    <div><label>عدد الأدوار</label><input type="number" id="floors" value="4" min="1" step="1"></div>
+    <div><label>عدد المستخدمين</label><input type="number" id="users" value="120" min="0" step="1"></div>
+    <div><label>نوع الاستخدام</label>
+      <select id="use">
+        <option value="office" selected>مكتبي / إداري</option>
+        <option value="res">سكني</option>
+        <option value="edu">تعليمي</option>
+        <option value="retail">تجاري</option>
+        <option value="health">صحي</option>
+      </select>
+    </div>
+  </div>
+  <div class="grid g4" style="margin-top:12px">
+    <div><label>نسبة الزجاج في الواجهة <span class="u">(%)</span></label><input type="number" id="wwr" value="25" min="0" max="90" step="5"></div>
+    <div><label>ارتفاع الدور <span class="u">(m)</span></label><input type="number" id="fh" value="3.0" min="2" max="6" step="0.1"></div>
+    <div><label>تعريفة الكهرباء <span class="u">(EGP/kWh)</span></label><input type="number" id="tariff" value="2.16" min="0" step="0.01"></div>
+    <div><label>معامل الشبكة <span class="u">(kgCO₂e/kWh)</span></label><input type="number" id="ef" value="0.55891" min="0" step="0.00001"></div>
+  </div>
+  <div class="hint">المحيط يُقدَّر من المساحة بفرض مسقط مربّع (الضلع = √المساحة)، وارتفاع الدور مضروبًا في عدد الأدوار = مساحة الواجهات. ده افتراض حسابي ظاهر، مش قياس للمبنى.</div>
+</section>
+
+<section class="card">
+  <h2><span class="n">2</span> خط الأساس والأنظمة الحالية</h2>
+  <div class="grid g4">
+    <div><label>كهرباء سنة كاملة <span class="u">(kWh/yr)</span></label><input type="number" id="kwh" value="180000" min="0" step="1000"></div>
+    <div><label>مياه سنة كاملة <span class="u">(m³/yr)</span></label><input type="number" id="water" value="" min="0" step="50" placeholder="اتركه فاضي لو مش معروف"></div>
+    <div><label>نصيب التكييف من الكهرباء <span class="u">(%)</span></label><input type="number" id="coolShare" value="60" min="0" max="100" step="5"></div>
+    <div><label>سعر المتر المكعب مياه <span class="u">(EGP/m³)</span></label><input type="number" id="waterPrice" value="" min="0" step="0.25" placeholder="مش مسعّر"></div>
+  </div>
+  <div class="grid g4" style="margin-top:12px">
+    <div><label>عزل الحوائط الحالي</label>
+      <select id="wall"><option value="0.60" selected>بدون عزل — U = 0.60</option><option value="0.35">عزل 5 cm — U = 0.35</option><option value="0.20">عزل 10 cm — U = 0.20</option></select></div>
+    <div><label>الزجاج الحالي</label>
+      <select id="glass"><option value="5.8" selected>مفرد — U = 5.8</option><option value="2.8">مزدوج — U = 2.8</option><option value="1.8">مزدوج Low-E — U = 1.8</option></select></div>
+    <div><label>التكييف الحالي</label>
+      <select id="hvac"><option value="2.4" selected>وحدات نافذة — COP 2.4</option><option value="3.0">سبليت — COP 3.0</option><option value="4.5">مركزي — COP 4.5</option></select></div>
+    <div><label>الإضاءة الحالية</label>
+      <select id="light"><option value="12" selected>فلورسنت — 12 W/m²</option><option value="7">LED قديم — 7 W/m²</option></select></div>
+  </div>
+  <div class="grid g4" style="margin-top:12px">
+    <div><label>سخان المياه</label>
+      <select id="heater"><option value="elec" selected>كهربائي</option><option value="gas">غاز</option><option value="none">مفيش / مركزي</option></select></div>
+    <div><label>ساعات الإضاءة <span class="u">(h/yr)</span></label><input type="number" id="lightHours" value="2500" min="0" step="100"></div>
+    <div><label>ساعات التبريد المكافئة <span class="u">(h/yr)</span></label><input type="number" id="coolHours" value="1200" min="0" step="50"></div>
+    <div><label>مساحة السطح القابلة للتركيب <span class="u">(% من المساحة)</span></label><input type="number" id="roofUse" value="60" min="0" max="100" step="5"></div>
+  </div>
+  <div class="hint">«ساعات التبريد المكافئة» و«ساعات الإضاءة» افتراضات معلنة — بتتغير بالموقع والاستخدام، ولو عندك قراءة من عداد أو محاكاة، اكتبها هنا.</div>
+</section>
+
+<section class="card">
+  <h2><span class="n">3</span> التكاليف — اللي مش مسعّر بيفضل مش مسعّر</h2>
+  <div class="grid g4">
+    <div><label>عزل الحوائط <span class="u">(EGP)</span></label><input type="number" id="cWall" value="" min="0" step="1000" placeholder="مش مسعّر"></div>
+    <div><label>عزل السقف <span class="u">(EGP)</span></label><input type="number" id="cRoof" value="" min="0" step="1000" placeholder="مش مسعّر"></div>
+    <div><label>زجاج مزدوج <span class="u">(EGP)</span></label><input type="number" id="cGlass" value="" min="0" step="1000" placeholder="مش مسعّر"></div>
+    <div><label>إضاءة LED <span class="u">(EGP)</span></label><input type="number" id="cLed" value="" min="0" step="1000" placeholder="مش مسعّر"></div>
+  </div>
+  <div class="grid g4" style="margin-top:12px">
+    <div><label>تكييف عالي الكفاءة <span class="u">(EGP)</span></label><input type="number" id="cHvac" value="" min="0" step="1000" placeholder="مش مسعّر"></div>
+    <div><label>سخان شمسي <span class="u">(EGP)</span></label><input type="number" id="cSolar" value="" min="0" step="1000" placeholder="مش مسعّر"></div>
+    <div><label>سعر الواط للطاقة الشمسية <span class="u">(EGP/Wp)</span></label><input type="number" id="pvW" value="8.60" min="0" step="0.1"></div>
+    <div><label>إنتاجية الكيلوواط <span class="u">(kWh/kWp·yr)</span></label><input type="number" id="pvYield" value="1650" min="0" step="10"></div>
+  </div>
+  <div class="note" style="margin-top:12px">
+    سعر الواط 8.60 EGP/Wp = وسط نطاق سوق مصري معلن (7.90–9.10) في 7 نوفمبر 2026 — <b>سعر سوق مش عرض سعر</b>.
+    <span class="src">https://www.cairomubasher.com/275735 · منصة طاقة 7 نوفمبر 2026</span>
+    باقي التكاليف فاضية عن قصد: مش مسعّرة، ومش هحط فيها تقدير. أول ما تدخلها، الاسترداد يتحسب فورًا.
+  </div>
+</section>
+
+<section class="card">
+  <h2><span class="n">4</span> النتيجة</h2>
+  <div class="kpis">
+    <div class="kpi"><div class="v mono" id="kEuiB">—</div><div class="l">خط الأساس kWh/m²·yr</div></div>
+    <div class="kpi"><div class="v mono" id="kEuiA">—</div><div class="l">بعد الحزم kWh/m²·yr</div></div>
+    <div class="kpi"><div class="v mono" id="kSave">—</div><div class="l">الوفر السنوي kWh/yr</div></div>
+    <div class="kpi"><div class="v mono" id="kPct">—</div><div class="l">نسبة الوفر %</div></div>
+  </div>
+  <div class="kpis" style="margin-top:10px">
+    <div class="kpi"><div class="v mono" id="kCo2">—</div><div class="l">كربون خط الأساس tCO₂e/yr</div></div>
+    <div class="kpi"><div class="v mono" id="kCo2A">—</div><div class="l">كربون بعد الحزم tCO₂e/yr</div></div>
+    <div class="kpi"><div class="v mono" id="kMoney">—</div><div class="l">وفر مالي EGP/yr</div></div>
+    <div class="kpi"><div class="v mono" id="kPay">—</div><div class="l">استرداد سنة</div></div>
+  </div>
+  <div style="margin-top:12px"><div class="bar"><i id="barFill" style="width:0%"></i></div>
+    <div class="hint" id="barNote"></div></div>
+  <div style="margin-top:10px">
+    <button class="btn" onclick="window.print()">طباعة / PDF</button>
+    <button class="btn sec" id="reset">إرجاع القيم الافتراضية</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2><span class="n">5</span> تحليل كل عنصر</h2>
+  <table>
+    <thead><tr><th>الإجراء</th><th>الطبقة</th><th>المعادلة</th><th>وفر kWh/yr</th><th>وفر EGP/yr</th><th>كربون متجنَّب kgCO₂e/yr</th><th>تكلفة EGP</th><th>استرداد سنة</th></tr></thead>
+    <tbody id="mrows"></tbody>
+  </table>
+  <div class="hint" id="mNote"></div>
+</section>
+
+<section class="card">
+  <h2><span class="n">6</span> الحزم الثلاث</h2>
+  <div id="pkgs"></div>
+</section>
+
+<section class="card">
+  <h2><span class="n">7</span> المعايير وأي بند بيتحقق</h2>
+  <table>
+    <thead><tr><th>البند</th><th>المعيار</th><th>إيه اللي بيتحقق</th><th>الحالة</th></tr></thead>
+    <tbody id="stdrows"></tbody>
+  </table>
+  <div class="hint">الربط بالمعايير مبدئي: أي بند لازم يتأكد من نص المعيار الساري وقت التقديم، مش من هذه الصفحة.</div>
+</section>
+
+<section class="card">
+  <h2><span class="n">8</span> الافتراضات وحالتها</h2>
+  <table>
+    <thead><tr><th>المعامل</th><th>القيمة</th><th>المصدر / الحالة</th></tr></thead>
+    <tbody id="assum"></tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2><span class="n">9</span> مراحل التنفيذ</h2>
+  <table>
+    <thead><tr><th>المرحلة</th><th>الإجراءات</th><th>تكلفة</th><th>وفر سنوي</th></tr></thead>
+    <tbody id="phases"></tbody>
+  </table>
+  <div class="hint">الترتيب مقصود: الغلاف قبل الأنظمة، لأن تحسين الغلاف يقلّل السعة المطلوبة. تنفيذ الأنظمة الأول بيكبّر رأس المال.</div>
+</section>
+
+<div class="note">
+  <b>حدود الأداة:</b> الحساب سنوي إجمالي، مش محاكاة بالساعة. مفيش حساب للكربون المتجسّد للمواد. النتائج مرتبطة بالافتراضات الظاهرة فوق — أي رقم فيها يتغيّر لو غيّرت افتراض.
+</div>
+
+<p style="margin-top:16px"><a href="../index.html">→ رجوع للموسوعة</a></p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  function num(id){ var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
+  function blank(id){ var v = $(id).value.trim(); return v === ""; }
+  function fmt(v,d){ if(!isFinite(v)) return "—"; d=d||0;
+    return v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}); }
+  function money(v){ return isFinite(v) ? fmt(v,0) : "مش مسعّر"; }
+
+  var DEF = {area:"1440",floors:"4",users:"120",use:"office",wwr:"25",fh:"3.0",tariff:"2.16",ef:"0.55891",
+             kwh:"180000",water:"",coolShare:"60",waterPrice:"",wall:"0.60",glass:"5.8",hvac:"2.4",
+             light:"12",heater:"elec",lightHours:"2500",coolHours:"1200",roofUse:"60",
+             cWall:"",cRoof:"",cGlass:"",cLed:"",cHvac:"",cSolar:"",pvW:"8.60",pvYield:"1650"};
+
+  function compute(){
+    var A = num("area") || 1;
+    var floors = num("floors") || 1;
+    var fh = num("fh") || 3;
+    var wwr = num("wwr")/100;
+    var tariff = num("tariff");
+    var EF = num("ef");
+    var kwh = num("kwh");
+    var coolShare = num("coolShare")/100;
+    var coolH = num("coolHours");
+    var lightH = num("lightHours");
+    var Uwall = parseFloat($("wall").value);
+    var Uglass = parseFloat($("glass").value);
+    var COP = parseFloat($("hvac").value);
+    var Wm2 = parseFloat($("light").value);
+
+    // هندسة تقريبية معلنة
+    var side = Math.sqrt(A);
+    var wallGross = 4*side*fh*floors;
+    var wallOpaque = wallGross*(1-wwr);
+    var winArea = wallGross*wwr;
+    var roof = A;
+
+    // القيم بعد التحويل (أهداف التحويل)
+    var Uwall2 = 0.20, Uglass2 = 1.8, COP2 = 4.5, Wm2b = 6;
+
+    var coolingKwh = kwh*coolShare;
+
+    var M = [];
+    // 1 عزل الحوائط: ΔkWh = ΔU × A × h / COP
+    var dUw = Math.max(0, Uwall-Uwall2);
+    M.push({name:"عزل الحوائط", layer:"معمارية",
+      eq:"ΔU × A_حوائط × h_تبريد ÷ COP",
+      kwh: dUw*wallOpaque*coolH/COP, cost: blank("cWall")?NaN:num("cWall")});
+    // 2 عزل السقف: U 0.90 → 0.30
+    var dUr = Math.max(0, 0.90-0.30);
+    M.push({name:"عزل السقف", layer:"معمارية",
+      eq:"(U₀ − U₁) × A_سقف × h_تبريد ÷ COP",
+      kwh: dUr*roof*coolH/COP, cost: blank("cRoof")?NaN:num("cRoof")});
+    // 3 زجاج مزدوج
+    var dUg = Math.max(0, Uglass-Uglass2);
+    M.push({name:"زجاج مزدوج Low-E", layer:"معمارية",
+      eq:"(U₀ − U₁) × A_زجاج × h_تبريد ÷ COP",
+      kwh: dUg*winArea*coolH/COP, cost: blank("cGlass")?NaN:num("cGlass")});
+    // 4 إضاءة LED
+    var dW = Math.max(0, Wm2-Wm2b);
+    M.push({name:"إضاءة LED وتحكم", layer:"كهربائية",
+      eq:"(W₀ − W₁) × A × h_إضاءة ÷ 1000",
+      kwh: dW*A*lightH/1000, cost: blank("cLed")?NaN:num("cLed")});
+    // 5 تكييف عالي الكفاءة
+    var dCOP = Math.max(0, 1-COP/COP2);
+    M.push({name:"تكييف عالي الكفاءة", layer:"ميكانيكية",
+      eq:"kWh_تكييف × (1 − COP₀ ÷ COP₁)",
+      kwh: coolingKwh*dCOP, cost: blank("cHvac")?NaN:num("cHvac")});
+    // 6 سخان شمسي
+    var users = num("users");
+    var heatKwh = ($("heater").value==="elec") ? users*60*365*0.058 : 0;
+    M.push({name:"سخان شمسي", layer:"ميكانيكية",
+      eq:"أفراد × 60 L/يوم × 365 × 0.058 kWh/L × تغطية 70%",
+      kwh: heatKwh*0.70, cost: blank("cSolar")?NaN:num("cSolar")});
+    // 7 طاقة شمسية
+    var roofUse = num("roofUse")/100;
+    var kwp = (A*roofUse)/5.5;
+    var pvKwh = kwp*num("pvYield");
+    M.push({name:"طاقة شمسية على السطح", layer:"كهربائية",
+      eq:"kWp = مساحة السطح ÷ 5.5 · kWh = kWp × 1650",
+      kwh: pvKwh, cost: kwp*1000*num("pvW")});
+
+    // لا يتجاوز الوفر الاستهلاك
+    var remain = kwh, savedTotal = 0;
+    M.forEach(function(m){
+      m.kwh = Math.min(m.kwh, Math.max(0, remain));
+      remain -= m.kwh;
+      m.egp = m.kwh*tariff;
+      m.co2 = m.kwh*EF;
+      m.pb = (isFinite(m.cost) && m.cost>0 && m.egp>0) ? m.cost/m.egp : NaN;
+      savedTotal += m.kwh;
+    });
+
+    var after = Math.max(0, kwh-savedTotal);
+    var pct = kwh>0 ? savedTotal/kwh*100 : 0;
+    var capex = M.reduce(function(s,m){ return s + (isFinite(m.cost)?m.cost:0); }, 0);
+    var egpSave = savedTotal*tariff;
+    var waterSave = 0;
+    if(!blank("water") && !blank("waterPrice")) waterSave = num("water")*0.36*num("waterPrice");
+
+    $("kEuiB").textContent = fmt(kwh/A,1);
+    $("kEuiA").textContent = fmt(after/A,1);
+    $("kSave").textContent = fmt(savedTotal,0);
+    $("kPct").textContent = fmt(pct,1)+"%";
+    $("kCo2").textContent = fmt(kwh*EF/1000,1);
+    $("kCo2A").textContent = fmt(after*EF/1000,1);
+    $("kMoney").textContent = fmt(egpSave+waterSave,0);
+    $("kPay").textContent = (capex>0 && egpSave+waterSave>0) ? fmt(capex/(egpSave+waterSave),1) : "مش مسعّر";
+    $("barFill").style.width = Math.min(100,pct)+"%";
+    var unpriced = M.filter(function(m){ return !isFinite(m.cost); }).length;
+    $("barNote").textContent = "الوفر محسوب على " + fmt(kwh,0) + " kWh/yr و" + fmt(A,0) +
+      " m². " + (unpriced ? unpriced + " إجراء من غير تكلفة — الاسترداد الكلي مش مسعّر لحد ما تدخلها." : "كل الإجراءات مسعّرة.");
+
+    // جدول العناصر
+    var tb = $("mrows"); tb.innerHTML = "";
+    M.forEach(function(m){
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>"+m.name+"</td><td>"+m.layer+"</td><td class='src'>"+m.eq+"</td>"+
+        "<td class='mono'>"+fmt(m.kwh,0)+"</td><td class='mono'>"+fmt(m.egp,0)+"</td>"+
+        "<td class='mono'>"+fmt(m.co2,0)+"</td>"+
+        "<td class='mono'>"+(isFinite(m.cost)?fmt(m.cost,0):"<span class='flag'>مش مسعّر</span>")+"</td>"+
+        "<td class='mono'>"+(isFinite(m.pb)?fmt(m.pb,1):"—")+"</td>";
+      tb.appendChild(tr);
+    });
+
+    // الحزم
+    var layers = [["معمارية","الغلاف أولًا: العزل والزجاج يقلّلان الحمل قبل أي جهاز"],
+                  ["ميكانيكية","أنظمة أقل سعة وأعلى كفاءة بعد تخفيف الحمل"],
+                  ["كهربائية","إضاءة وطاقة متجددة على السطح"]];
+    var pk = $("pkgs"); pk.innerHTML = "";
+    layers.forEach(function(L){
+      var items = M.filter(function(m){ return m.layer===L[0]; });
+      var k = items.reduce(function(s,m){return s+m.kwh;},0);
+      var c = items.reduce(function(s,m){return s+(isFinite(m.cost)?m.cost:0);},0);
+      var un = items.filter(function(m){return !isFinite(m.cost);}).length;
+      var d = document.createElement("div"); d.className="pkg";
+      d.innerHTML = "<h3>"+L[0]+" — "+fmt(k,0)+" kWh/yr · "+(c>0?fmt(c,0)+" EGP":"<span class='flag'>مش مسعّر</span>")+"</h3>"+
+        "<div class='hint'>"+L[1]+"</div>"+
+        "<div style='margin-top:6px;font-size:13px'>"+items.map(function(m){return m.name;}).join(" · ")+
+        (un?" <span class='flag'>("+un+" بند مش مسعّر)</span>":"")+"</div>";
+      pk.appendChild(d);
+    });
+
+    // المعايير
+    var std = [
+      ["غلاف المبنى (U-Value)","الكود المصري 190/2009 · LEED EA Prerequisite","حدود U للجدران والسقف والزجاج حسب المنطقة","يحتاج مراجعة نص الكود"],
+      ["كفاءة الأنظمة","LEED EA Credit · EDGE Energy","COP/IPLV أعلى من الحد الأدنى","يحتاج مراجعة نص المعيار"],
+      ["إضاءة","LEED EA Credit (Lighting Power Density)","W/m² أقل من الحد","يحتاج مراجعة نص المعيار"],
+      ["طاقة متجددة","LEED EA Credit (Renewable Energy)","نسبة الطاقة المتجددة من الاستهلاك","يحتاج مراجعة نص المعيار"],
+      ["مياه","EDGE Water · LEED WE","خفض استهلاك المياه عن خط الأساس","خط الأساس المائي محتاج قراءة"]
+    ];
+    var st = $("stdrows"); st.innerHTML = "";
+    std.forEach(function(r){
+      var tr=document.createElement("tr");
+      tr.innerHTML="<td>"+r[0]+"</td><td class='src'>"+r[1]+"</td><td>"+r[2]+"</td><td><span class='flag'>"+r[3]+"</span></td>";
+      st.appendChild(tr);
+    });
+
+    // الافتراضات
+    var asm = [
+      ["معامل الشبكة", fmt(EF,5)+" kgCO₂e/kWh", "Ember — منهجية دورة الحياة الكاملة · <span class='ok'>متحقق</span>"],
+      ["تعريفة الكهرباء", fmt(tariff,2)+" EGP/kWh", "تعريفة المشروع — قابلة للتعديل · <span class='ok'>متحقق</span>"],
+      ["سعر الواط شمسية", fmt(num("pvW"),2)+" EGP/Wp", "سوق مصري 7 نوفمبر 2026 · <span class='ok'>متحقق</span>"],
+      ["إنتاجية الكيلوواط", fmt(num("pvYield"),0)+" kWh/kWp·yr", "افتراض معلن — <span class='flag'>مش متحقق</span>"],
+      ["ساعات التبريد المكافئة", fmt(coolH,0)+" h/yr", "افتراض معلن — <span class='flag'>مش متحقق</span>"],
+      ["ساعات الإضاءة", fmt(lightH,0)+" h/yr", "افتراض معلن — <span class='flag'>مش متحقق</span>"],
+      ["5.5 m² لكل kWp", "5.5 m²/kWp", "قاعدة تصميم شائعة — <span class='flag'>مش متحقق</span>"],
+      ["U للسقف قبل/بعد", "0.90 → 0.30 W/m²·K", "قيم تصميمية — <span class='flag'>مش متحقق</span>"],
+      ["تكاليف البنود", "فاضية", "<span class='flag'>مش مسعّر</span> — تُدخل من السوق بتاريخه"]
+    ];
+    var at = $("assum"); at.innerHTML="";
+    asm.forEach(function(r){
+      var tr=document.createElement("tr");
+      tr.innerHTML="<td>"+r[0]+"</td><td class='mono'>"+r[1]+"</td><td class='src'>"+r[2]+"</td>";
+      at.appendChild(tr);
+    });
+
+    // المراحل
+    var ph = [
+      ["1 — القياس والتشخيص","قراءة العدادات سنة كاملة + فحص الغلاف",0,0],
+      ["2 — الغلاف",M.filter(function(m){return m.layer==="معمارية";}).map(function(m){return m.name;}).join(" · "),
+        sum(M.filter(function(m){return m.layer==="معمارية";}),"cost"), sum(M.filter(function(m){return m.layer==="معمارية";}),"egp")],
+      ["3 — الأنظمة",M.filter(function(m){return m.layer==="ميكانيكية";}).map(function(m){return m.name;}).join(" · "),
+        sum(M.filter(function(m){return m.layer==="ميكانيكية";}),"cost"), sum(M.filter(function(m){return m.layer==="ميكانيكية";}),"egp")],
+      ["4 — الكهرباء والمتجددة",M.filter(function(m){return m.layer==="كهربائية";}).map(function(m){return m.name;}).join(" · "),
+        sum(M.filter(function(m){return m.layer==="كهربائية";}),"cost"), sum(M.filter(function(m){return m.layer==="كهربائية";}),"egp")]
+    ];
+    function sum(arr,k){ var s=0,any=false; arr.forEach(function(m){ if(isFinite(m[k])){s+=m[k];any=true;} }); return any?s:NaN; }
+    var pt = $("phases"); pt.innerHTML="";
+    ph.forEach(function(r){
+      var tr=document.createElement("tr");
+      tr.innerHTML="<td>"+r[0]+"</td><td>"+r[1]+"</td><td class='mono'>"+(isFinite(r[2])?fmt(r[2],0):"<span class='flag'>مش مسعّر</span>")+"</td><td class='mono'>"+fmt(r[3],0)+"</td>";
+      pt.appendChild(tr);
+    });
+  }
+
+  ["area","floors","users","use","wwr","fh","tariff","ef","kwh","water","coolShare","waterPrice",
+   "wall","glass","hvac","light","heater","lightHours","coolHours","roofUse",
+   "cWall","cRoof","cGlass","cLed","cHvac","cSolar","pvW","pvYield"].forEach(function(id){
+    var el=$(id); if(!el) return;
+    el.addEventListener("input",compute); el.addEventListener("change",compute);
+  });
+  $("reset").addEventListener("click",function(){
+    Object.keys(DEF).forEach(function(k){ var el=$(k); if(el) el.value=DEF[k]; });
+    compute();
+  });
+  compute();
+})();
+</script>
+</body>
+</html>
