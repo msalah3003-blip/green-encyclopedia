@@ -323,8 +323,12 @@
     M.push(pv); savedTotal += pv.kwh;
 
     var after = Math.max(0, kwh-savedTotal);
-    var pct = kwh>0 ? savedTotal/kwh*100 : 0;
-    var capex = M.reduce(function(s,m){ return s + (isFinite(m.cost)?m.cost:0); }, 0);
+    var pvKwh = pv ? pv.kwh : 0;
+    var effSave = savedTotal - pvKwh;                 // وفر كفاءة الطاقة فقط
+    var pct = kwh>0 ? effSave/kwh*100 : 0;
+    var pctAll = kwh>0 ? savedTotal/kwh*100 : 0;
+    var capex = 0, egpPriced = 0;
+    M.forEach(function(m){ if(isFinite(m.cost)){ capex += m.cost; egpPriced += m.egp; } });
     var egpSave = savedTotal*tariff;
     var waterSave = 0;
     if(!blank("water") && !blank("waterPrice")) waterSave = num("water")*0.36*num("waterPrice");
@@ -336,7 +340,7 @@
     $("kCo2").textContent = fmt(kwh*EF/1000,1);
     $("kCo2A").textContent = fmt(after*EF/1000,1);
     $("kMoney").textContent = fmt(egpSave+waterSave,0);
-    $("kPay").textContent = (capex>0 && egpSave+waterSave>0) ? fmt(capex/(egpSave+waterSave),1) : "مش مسعّر";
+    $("kPay").textContent = (capex>0 && egpPriced>0) ? fmt(capex/egpPriced,1) : "مش مسعّر";
     $("barFill").style.width = Math.min(100,pct)+"%";
     var unpriced = M.filter(function(m){ return !isFinite(m.cost); }).length;
     var pvNote=$("pvNote");
@@ -345,8 +349,9 @@
       pvNote.innerHTML = "<b>عن الطاقة الشمسية:</b> "+pv.note+" — مُقاسة على الاستهلاك المتبقي، مش على سعة السطح كاملة. "+
         "الوفر ده <b>حساب سنوي</b> مش «صفر صافي»: صفر صافي يحتاج أربع حاجات معلنة — كمية، فترة، حدود نظام، وطريقة تعويض — وتحقّق بالعداد بعد التركيب.";
     } else { pvNote.style.display="none"; }
-    $("barNote").textContent = "الوفر محسوب على " + fmt(kwh,0) + " kWh/yr و" + fmt(A,0) +
-      " m². " + (unpriced ? unpriced + " إجراء من غير تكلفة — الاسترداد الكلي مش مسعّر لحد ما تدخلها." : "كل الإجراءات مسعّرة.");
+    $("barNote").textContent = "وفر الكفاءة " + fmt(effSave,0) + " kWh/yr من " + fmt(kwh,0) +
+      " · ومع الطاقة الشمسية " + fmt(savedTotal,0) + " kWh/yr (" + fmt(pctAll,1) + "%). " +
+      "الاسترداد محسوب على البنود المسعّرة فقط" + (unpriced ? " — و" + unpriced + " إجراء لسه مش مسعّر." : ".");
 
     // جدول العناصر
     var tb = $("mrows"); tb.innerHTML = "";
