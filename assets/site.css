@@ -226,3 +226,8 @@ html{scroll-behavior:smooth}
 #matTable input,#matTable select{font:inherit;font-size:.88rem;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
 [data-theme="dark"] #matTable input,[data-theme="dark"] #matTable select{background:#0e1815;color:var(--ink)}
 @media (max-width:760px){.grid2{grid-template-columns:1fr}}
+
+/* رسم مولّد داخل كل مدخل */
+figure.chart{margin:0;padding:14px 12px 8px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+figure.chart svg{display:block;max-width:100%;height:auto}
+figure.chart figcaption{margin-top:8px;font-size:.78rem;color:var(--grey);text-align:center}
