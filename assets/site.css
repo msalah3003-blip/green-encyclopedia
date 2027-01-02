@@ -189,3 +189,21 @@ html{scroll-behavior:smooth}
 .toolbar button:hover{color:var(--green);border-color:var(--green)}
 #noHits{display:none;padding:26px;text-align:center;color:var(--grey);border:1px dashed var(--line);border-radius:12px}
 @media (max-width:760px){.toolbar{grid-template-columns:1fr 1fr;top:56px}.toolbar .hits{grid-column:1/-1}}
+
+#results.narrow .grid{grid-template-columns:1fr}
+#results.narrow .card{max-width:none}
+
+/* سجل المصادر */
+.srclist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.srcitem{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper);
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s var(--ease)}
+.srcitem:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(11,93,67,.10);border-color:rgba(11,93,67,.4)}
+.srcitem .sh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px}
+.srcitem .sdom{font-weight:700;color:var(--green-d);font-size:.95rem}
+.srcitem .cnt{font-size:.78rem;color:var(--grey);white-space:nowrap}
+.srcitem .su{display:block;font-size:.8rem;color:var(--grey);word-break:break-all;margin-bottom:8px}
+.srcitem .su:hover{color:var(--green)}
+.srcitem .sids{display:flex;flex-wrap:wrap;gap:6px}
+.sref{font-size:.74rem;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--green)}
+.sref:hover{background:rgba(11,93,67,.08);text-decoration:none}
+[data-theme="dark"] .sref{border-color:var(--line)}

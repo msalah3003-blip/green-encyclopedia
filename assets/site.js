@@ -70,12 +70,12 @@
     if (!q) return;
     var domSel = document.getElementById('fDomain');
     var stSel = document.getElementById('fStatus');
-    var cards = Array.prototype.slice.call(document.querySelectorAll('#results .card'));
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#results .card, #results .srcitem'));
     var groups = Array.prototype.slice.call(document.querySelectorAll('#results .group'));
     var count = document.getElementById('hitCount');
     var empty = document.getElementById('noHits');
     var total = cards.length;
-    if (count) count.textContent = total + ' مدخلًا';
+    if (count) count.textContent = total;
 
     function norm(s) {
       return (s || '').toLowerCase()
@@ -100,7 +100,9 @@
         var vis = g.querySelectorAll('.card:not([style*="display: none"])').length;
         g.style.display = vis ? '' : 'none';
       });
-      if (count) count.textContent = shown + ' من ' + total + ' مدخلًا';
+      if (count) count.textContent = shown + ' من ' + total;
+      var res = document.getElementById('results');
+      if (res) res.classList.toggle('narrow', shown > 0 && shown <= 3);
       if (empty) empty.style.display = shown ? 'none' : '';
     }
     ['input', 'change'].forEach(function (ev) {
