@@ -55,7 +55,10 @@
        padding:10px 16px;font:inherit;font-size:14.5px;cursor:pointer;margin:4px 4px 0 0}
   .btn.sec{background:#fff;color:var(--green);border:1px solid var(--green)}
   .note{background:#fff8e8;border:1px solid #efdfb8;border-radius:10px;padding:10px 12px;font-size:13px}
-  .src{font-size:11.5px;color:var(--muted);word-break:break-all}
+  .src{font-size:11.5px;color:var(--muted);word-break:break-word;overflow-wrap:anywhere}
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tw table{min-width:620px}
+  @media(max-width:600px){.tw table{min-width:560px}}
   .pkg{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
   .pkg h3{margin:0 0 6px;font-size:15px}
   @media print{.btn{display:none}.wrap{max-width:none}}
@@ -170,10 +173,10 @@
 
 <section class="card">
   <h2><span class="n">5</span> تحليل كل عنصر</h2>
-  <table>
+  <div class="tw"><table>
     <thead><tr><th>الإجراء</th><th>الطبقة</th><th>المعادلة</th><th>وفر kWh/yr</th><th>وفر EGP/yr</th><th>كربون متجنَّب kgCO₂e/yr</th><th>تكلفة EGP</th><th>استرداد سنة</th></tr></thead>
     <tbody id="mrows"></tbody>
-  </table>
+  </table></div>
   <div class="hint" id="mNote"></div>
 </section>
 
@@ -184,27 +187,27 @@
 
 <section class="card">
   <h2><span class="n">7</span> المعايير وأي بند بيتحقق</h2>
-  <table>
+  <div class="tw"><table>
     <thead><tr><th>البند</th><th>شرط البند</th><th>نتيجتك</th><th>نص الشرط ومصدره</th></tr></thead>
     <tbody id="stdrows"></tbody>
-  </table>
+  </table></div>
   <div class="hint">البنود دي من نصوص EDGE وLEED Zero المنشورة على مواقعهم (الرابط في العمود الأخير). <b>الكود المصري مش في الجدول</b>: مفيش عندي نص الكود متحقق، ومش هحط بند من غير نصه.</div>
 </section>
 
 <section class="card">
   <h2><span class="n">8</span> الافتراضات وحالتها</h2>
-  <table>
+  <div class="tw"><table>
     <thead><tr><th>المعامل</th><th>القيمة</th><th>المصدر / الحالة</th></tr></thead>
     <tbody id="assum"></tbody>
-  </table>
+  </table></div>
 </section>
 
 <section class="card">
   <h2><span class="n">9</span> مراحل التنفيذ</h2>
-  <table>
+  <div class="tw"><table>
     <thead><tr><th>المرحلة</th><th>الإجراءات</th><th>تكلفة</th><th>وفر سنوي</th></tr></thead>
     <tbody id="phases"></tbody>
-  </table>
+  </table></div>
   <div class="hint">الترتيب مقصود: الغلاف قبل الأنظمة، لأن تحسين الغلاف يقلّل السعة المطلوبة. تنفيذ الأنظمة الأول بيكبّر رأس المال.</div>
 </section>
 
