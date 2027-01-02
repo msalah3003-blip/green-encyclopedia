@@ -185,10 +185,10 @@
 <section class="card">
   <h2><span class="n">7</span> المعايير وأي بند بيتحقق</h2>
   <table>
-    <thead><tr><th>البند</th><th>المعيار</th><th>إيه اللي بيتحقق</th><th>الحالة</th></tr></thead>
+    <thead><tr><th>البند</th><th>شرط البند</th><th>نتيجتك</th><th>نص الشرط ومصدره</th></tr></thead>
     <tbody id="stdrows"></tbody>
   </table>
-  <div class="hint">الربط بالمعايير مبدئي: أي بند لازم يتأكد من نص المعيار الساري وقت التقديم، مش من هذه الصفحة.</div>
+  <div class="hint">البنود دي من نصوص EDGE وLEED Zero المنشورة على مواقعهم (الرابط في العمود الأخير). <b>الكود المصري مش في الجدول</b>: مفيش عندي نص الكود متحقق، ومش هحط بند من غير نصه.</div>
 </section>
 
 <section class="card">
@@ -277,16 +277,14 @@
     M.push(envItem("عزل السقف", dUr*roof, blank("cRoof")?NaN:num("cRoof")));
     M.push(envItem("زجاج مزدوج Low-E", dUg*winArea, blank("cGlass")?NaN:num("cGlass")));
 
+    var envSaved = M.reduce(function(x,m){return x+m.kwh;},0);
+    var coolingAfter = Math.max(0, coolingKwh-envSaved);
     // 4 إضاءة LED
     var dW = Math.max(0, Wm2-6);
     var lightKwh = A*Wm2*lightH/1000;
     M.push({name:"إضاءة LED وتحكم", layer:"كهربائية",
       eq:"(W₀ − W₁) × A × h_إضاءة ÷ 1000",
       kwh: dW*A*lightH/1000, cost: blank("cLed")?NaN:num("cLed")});
-    // 5 تكييف عالي الكفاءة — بعد تخفيف حمل الغلاف
-    var envSaved = M.reduce(function(x,m){return x+m.kwh;},0);
-    var coolingAfter = Math.max(0, coolingKwh-envSaved);
-    var COP2 = 4.5;
     M.push({name:"تكييف عالي الكفاءة", layer:"ميكانيكية",
       eq:"kWh_تكييف بعد الغلاف × (1 − COP₀ ÷ COP₁)",
       kwh: coolingAfter*Math.max(0,1-COP/COP2), cost: blank("cHvac")?NaN:num("cHvac")});
@@ -385,16 +383,24 @@
 
     // المعايير
     var std = [
-      ["غلاف المبنى (U-Value)","الكود المصري 190/2009 · LEED EA Prerequisite","حدود U للجدران والسقف والزجاج حسب المنطقة","يحتاج مراجعة نص الكود"],
-      ["كفاءة الأنظمة","LEED EA Credit · EDGE Energy","COP/IPLV أعلى من الحد الأدنى","يحتاج مراجعة نص المعيار"],
-      ["إضاءة","LEED EA Credit (Lighting Power Density)","W/m² أقل من الحد","يحتاج مراجعة نص المعيار"],
-      ["طاقة متجددة","LEED EA Credit (Renewable Energy)","نسبة الطاقة المتجددة من الاستهلاك","يحتاج مراجعة نص المعيار"],
-      ["مياه","EDGE Water · LEED WE","خفض استهلاك المياه عن خط الأساس","خط الأساس المائي محتاج قراءة"]
+      {n:"EDGE Certified — طاقة", req:"وفر 20% أو أكتر في الطاقة", val:pct, ok:pct>=20,
+       src:"edgebuildings.com/certify — «20% or more savings in energy, water and embodied energy in materials»"},
+      {n:"EDGE Advanced — طاقة موقعية", req:"وفر 40% أو أكتر على الموقع", val:pct, ok:pct>=40,
+       src:"edgebuildings.com/certify — «EDGE certified with 40% or more on-site energy savings»"},
+      {n:"EDGE Zero Carbon", req:"100% متجددة + سنة بيانات تشغيل عند إشغال 75%", val:null, ok:null,
+       src:"edgebuildings.com/certify — «at least one year after final EDGE certification with 75% occupancy»"},
+      {n:"LEED Zero Energy / Carbon", req:"موازنة صفرية على 12 شهر تشغيل", val:null, ok:null,
+       src:"usgbc.org/programs/leed-zero — «source energy use balance of zero over 12 months»"},
+      {n:"EDGE — مياه", req:"وفر 20% في المياه مقابل خط أساس", val:null, ok:null,
+       src:"يحتاج قراءة مياه سنة كاملة — الصفحة مش بتحسبه"}
     ];
     var st = $("stdrows"); st.innerHTML = "";
     std.forEach(function(r){
       var tr=document.createElement("tr");
-      tr.innerHTML="<td>"+r[0]+"</td><td class='src'>"+r[1]+"</td><td>"+r[2]+"</td><td><span class='flag'>"+r[3]+"</span></td>";
+      var status = (r.ok===null) ? "<span class='flag'>مش محسوب هنا</span>"
+                 : (r.ok ? "<span class='ok'>متحقق حسابيًا: "+fmt(r.val,1)+"%</span>"
+                         : "<span class='no'>مش متحقق: "+fmt(r.val,1)+"%</span>");
+      tr.innerHTML="<td>"+r.n+"</td><td>"+r.req+"</td><td>"+status+"</td><td class='src'>"+r.src+"</td>";
       st.appendChild(tr);
     });
 
