@@ -149,13 +149,13 @@
   <h2><span class="n">4</span> النتيجة</h2>
   <div class="kpis">
     <div class="kpi"><div class="v mono" id="kEuiB">—</div><div class="l">خط الأساس kWh/m²·yr</div></div>
-    <div class="kpi"><div class="v mono" id="kEuiA">—</div><div class="l">بعد الحزم kWh/m²·yr</div></div>
+    <div class="kpi"><div class="v mono" id="kEuiA">—</div><div class="l">بعد كفاءة الطاقة kWh/m²·yr</div></div>
     <div class="kpi"><div class="v mono" id="kSave">—</div><div class="l">الوفر السنوي kWh/yr</div></div>
     <div class="kpi"><div class="v mono" id="kPct">—</div><div class="l">نسبة الوفر %</div></div>
   </div>
   <div class="kpis" style="margin-top:10px">
     <div class="kpi"><div class="v mono" id="kCo2">—</div><div class="l">كربون خط الأساس tCO₂e/yr</div></div>
-    <div class="kpi"><div class="v mono" id="kCo2A">—</div><div class="l">كربون بعد الحزم tCO₂e/yr</div></div>
+    <div class="kpi"><div class="v mono" id="kCo2A">—</div><div class="l">كربون بعد كفاءة الطاقة tCO₂e/yr</div></div>
     <div class="kpi"><div class="v mono" id="kMoney">—</div><div class="l">وفر مالي EGP/yr</div></div>
     <div class="kpi"><div class="v mono" id="kPay">—</div><div class="l">استرداد سنة</div></div>
   </div>
@@ -334,11 +334,11 @@
     if(!blank("water") && !blank("waterPrice")) waterSave = num("water")*0.36*num("waterPrice");
 
     $("kEuiB").textContent = fmt(kwh/A,1);
-    $("kEuiA").textContent = fmt(after/A,1);
+    $("kEuiA").textContent = fmt((kwh-effSave)/A,1);
     $("kSave").textContent = fmt(savedTotal,0);
     $("kPct").textContent = fmt(pct,1)+"%";
     $("kCo2").textContent = fmt(kwh*EF/1000,1);
-    $("kCo2A").textContent = fmt(after*EF/1000,1);
+    $("kCo2A").textContent = fmt((kwh-effSave)*EF/1000,1);
     $("kMoney").textContent = fmt(egpSave+waterSave,0);
     $("kPay").textContent = (capex>0 && egpPriced>0) ? fmt(capex/egpPriced,1) : "مش مسعّر";
     $("barFill").style.width = Math.min(100,pct)+"%";
@@ -351,7 +351,7 @@
     } else { pvNote.style.display="none"; }
     $("barNote").textContent = "وفر الكفاءة " + fmt(effSave,0) + " kWh/yr من " + fmt(kwh,0) +
       " · ومع الطاقة الشمسية " + fmt(savedTotal,0) + " kWh/yr (" + fmt(pctAll,1) + "%). " +
-      "الاسترداد محسوب على البنود المسعّرة فقط" + (unpriced ? " — و" + unpriced + " إجراء لسه مش مسعّر." : ".");
+      "الاسترداد محسوب على البنود المسعّرة فقط" + (unpriced ? " — والبند المسعّر الوحيد دلوقتي هو الطاقة الشمسية، و" + unpriced + " إجراء لسه مش مسعّر." : ".");
 
     // جدول العناصر
     var tb = $("mrows"); tb.innerHTML = "";
