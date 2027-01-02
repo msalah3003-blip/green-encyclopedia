@@ -169,16 +169,17 @@
         x=x+(xn-x)*0.7;
       }
       var As=Med/(fyd*(d-0.4*x));
-      var MRd=As*fyd*(d-0.4*x)/1e6;
       var nbars=Math.ceil(As/(Math.PI*db*db/4));
       var Asprov=nbars*Math.PI*db*db/4;
+      var xp=Asprov*fyd/(0.8*b*fcd);
+      var MRd=Asprov*fyd*(d-0.4*xp)/1e6;
       var rho=Asprov/(b*d)*100;
       var xd=x/d;
       rows.push([4,"مقاومة الخرسانة","f_cd (مدخلة)",f(fcd,1),"MPa"]);
       rows.push([5,"إجهاد الحديد","f_yd (مدخلة)",f(fyd,0),"MPa"]);
       rows.push([6,"عمق محور التعادل","x = A_s·f_yd ÷ (0.8·b·f_cd)",f(x,1),"mm"]);
       rows.push([7,"مساحة الحديد المطلوبة","A_s = M_Ed ÷ (f_yd·(d − 0.4x))",f(As,0),"mm²"]);
-      rows.push([8,"مقاومة المقطع","M_Rd = A_s·f_yd·(d − 0.4x)",f(MRd,1),"kN·m"]);
+      rows.push([8,"مقاومة المقطع (بالحديد الموفَّر)","M_Rd = A_s,prov·f_yd·(d − 0.4x′)",f(MRd,1),"kN·m"]);
       rows.push([9,"عدد الأسياخ","n = A_s ÷ (π·d_b²/4)",nbars+" × Ø"+db,"—"]);
       rows.push([10,"الحديد الموفَّر","A_s,prov = n·π·d_b²/4",f(Asprov,0),"mm²"]);
       rows.push([11,"نسبة التسليح","ρ = A_s,prov ÷ (b·d)",f(rho,2),"%"]); 
