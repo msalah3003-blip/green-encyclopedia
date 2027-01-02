@@ -178,7 +178,7 @@
       if(nbars>mmax){
         if(mmax<2){ layers=99; }
         else {
-          n1=Math.ceil(nbars/2); n2=nbars-n1;
+          n1=Math.min(Math.ceil(nbars/2), mmax); n2=nbars-n1;
           if(n2>mmax){ layers=99; }
           else {
             layers=2;
