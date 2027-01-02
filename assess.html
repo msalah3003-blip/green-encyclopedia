@@ -118,6 +118,7 @@
       <select id="heater"><option value="elec" selected>كهربائي</option><option value="gas">غاز</option><option value="none">مفيش / مركزي</option></select></div>
     <div><label>ساعات الإضاءة <span class="u">(h/yr)</span></label><input type="number" id="lightHours" value="2500" min="0" step="100"></div>
     <div><label>ساعات التبريد المكافئة <span class="u">(h/yr)</span></label><input type="number" id="coolHours" value="1200" min="0" step="50"></div>
+    <div><label>نصيب الغلاف من حمل التبريد <span class="u">(%)</span></label><input type="number" id="envShare" value="40" min="0" max="100" step="5"></div>
     <div><label>مساحة السطح القابلة للتركيب <span class="u">(% من المساحة)</span></label><input type="number" id="roofUse" value="60" min="0" max="100" step="5"></div>
   </div>
   <div class="hint">«ساعات التبريد المكافئة» و«ساعات الإضاءة» افتراضات معلنة — بتتغير بالموقع والاستخدام، ولو عندك قراءة من عداد أو محاكاة، اكتبها هنا.</div>
@@ -225,7 +226,7 @@
 
   var DEF = {area:"1440",floors:"4",users:"120",use:"office",wwr:"25",fh:"3.0",tariff:"2.16",ef:"0.55891",
              kwh:"180000",water:"",coolShare:"60",waterPrice:"",wall:"0.60",glass:"5.8",hvac:"2.4",
-             light:"12",heater:"elec",lightHours:"2500",coolHours:"1200",roofUse:"60",
+             light:"12",heater:"elec",lightHours:"2500",coolHours:"1200",envShare:"40",roofUse:"60",
              cWall:"",cRoof:"",cGlass:"",cLed:"",cHvac:"",cSolar:"",pvW:"8.60",pvYield:"1650"};
 
   function compute(){
@@ -255,48 +256,48 @@
     var Uwall2 = 0.20, Uglass2 = 1.8, COP2 = 4.5, Wm2b = 6;
 
     var coolingKwh = kwh*coolShare;
+    var envShare = num("envShare")/100;
+
+    // موصلية الغلاف: UA = Σ U×A — كل إجراء بياخد نصيبه من حمل التبريد بنسبة تخفيض UA
+    var Uroof = 0.90;
+    var UA0 = Uwall*wallOpaque + Uglass*winArea + Uroof*roof;
+    var envKwh = coolingKwh*envShare;
 
     var M = [];
-    // 1 عزل الحوائط: ΔkWh = ΔU × A × h / COP
-    var dUw = Math.max(0, Uwall-Uwall2);
-    M.push({name:"عزل الحوائط", layer:"معمارية",
-      eq:"ΔU × A_حوائط × h_تبريد ÷ COP",
-      kwh: dUw*wallOpaque*coolH/COP, cost: blank("cWall")?NaN:num("cWall")});
-    // 2 عزل السقف: U 0.90 → 0.30
-    var dUr = Math.max(0, 0.90-0.30);
-    M.push({name:"عزل السقف", layer:"معمارية",
-      eq:"(U₀ − U₁) × A_سقف × h_تبريد ÷ COP",
-      kwh: dUr*roof*coolH/COP, cost: blank("cRoof")?NaN:num("cRoof")});
-    // 3 زجاج مزدوج
-    var dUg = Math.max(0, Uglass-Uglass2);
-    M.push({name:"زجاج مزدوج Low-E", layer:"معمارية",
-      eq:"(U₀ − U₁) × A_زجاج × h_تبريد ÷ COP",
-      kwh: dUg*winArea*coolH/COP, cost: blank("cGlass")?NaN:num("cGlass")});
+    function envItem(name, dUA, cost){
+      return {name:name, layer:"معمارية",
+        eq:"kWh_غلاف × (ΔU×A) ÷ UA₀",
+        kwh: UA0>0 ? envKwh*dUA/UA0 : 0, cost:cost};
+    }
+    var dUw = Math.max(0, Uwall-0.20);
+    var dUr = Math.max(0, Uroof-0.30);
+    var dUg = Math.max(0, Uglass-1.8);
+    M.push(envItem("عزل الحوائط", dUw*wallOpaque, blank("cWall")?NaN:num("cWall")));
+    M.push(envItem("عزل السقف", dUr*roof, blank("cRoof")?NaN:num("cRoof")));
+    M.push(envItem("زجاج مزدوج Low-E", dUg*winArea, blank("cGlass")?NaN:num("cGlass")));
+
     // 4 إضاءة LED
-    var dW = Math.max(0, Wm2-Wm2b);
+    var dW = Math.max(0, Wm2-6);
+    var lightKwh = A*Wm2*lightH/1000;
     M.push({name:"إضاءة LED وتحكم", layer:"كهربائية",
       eq:"(W₀ − W₁) × A × h_إضاءة ÷ 1000",
       kwh: dW*A*lightH/1000, cost: blank("cLed")?NaN:num("cLed")});
-    // 5 تكييف عالي الكفاءة
-    var dCOP = Math.max(0, 1-COP/COP2);
+    // 5 تكييف عالي الكفاءة — بعد تخفيف حمل الغلاف
+    var envSaved = M.reduce(function(x,m){return x+m.kwh;},0);
+    var coolingAfter = Math.max(0, coolingKwh-envSaved);
+    var COP2 = 4.5;
     M.push({name:"تكييف عالي الكفاءة", layer:"ميكانيكية",
-      eq:"kWh_تكييف × (1 − COP₀ ÷ COP₁)",
-      kwh: coolingKwh*dCOP, cost: blank("cHvac")?NaN:num("cHvac")});
-    // 6 سخان شمسي
+      eq:"kWh_تكييف بعد الغلاف × (1 − COP₀ ÷ COP₁)",
+      kwh: coolingAfter*Math.max(0,1-COP/COP2), cost: blank("cHvac")?NaN:num("cHvac")});
+    // 6 سخان شمسي — لترات حسب الاستخدام
     var users = num("users");
-    var heatKwh = ($("heater").value==="elec") ? users*60*365*0.058 : 0;
+    var Lday = {office:5, res:50, edu:5, retail:5, health:20}[$("use").value] || 5;
+    var heatKwh = ($("heater").value==="elec") ? users*Lday*365*0.058 : 0;
     M.push({name:"سخان شمسي", layer:"ميكانيكية",
-      eq:"أفراد × 60 L/يوم × 365 × 0.058 kWh/L × تغطية 70%",
+      eq:"أفراد × "+Lday+" L/يوم × 365 × 0.058 kWh/L × تغطية 70%",
       kwh: heatKwh*0.70, cost: blank("cSolar")?NaN:num("cSolar")});
-    // 7 طاقة شمسية
-    var roofUse = num("roofUse")/100;
-    var kwp = (A*roofUse)/5.5;
-    var pvKwh = kwp*num("pvYield");
-    M.push({name:"طاقة شمسية على السطح", layer:"كهربائية",
-      eq:"kWp = مساحة السطح ÷ 5.5 · kWh = kWp × 1650",
-      kwh: pvKwh, cost: kwp*1000*num("pvW")});
 
-    // لا يتجاوز الوفر الاستهلاك
+    // لا يتجاوز الوفر الاستهلاك (ما عدا الشمسية: تُقاس على المتبقي)
     var remain = kwh, savedTotal = 0;
     M.forEach(function(m){
       m.kwh = Math.min(m.kwh, Math.max(0, remain));
@@ -306,6 +307,19 @@
       m.pb = (isFinite(m.cost) && m.cost>0 && m.egp>0) ? m.cost/m.egp : NaN;
       savedTotal += m.kwh;
     });
+    // 7 طاقة شمسية — تُقاس على الاستهلاك المتبقي، وتُعلن سعة السطح المتاحة
+    var roofUse = num("roofUse")/100;
+    var kwpRoof = (A*roofUse)/5.5;
+    var yieldK = num("pvYield");
+    var remainAfter = Math.max(0, kwh-savedTotal);
+    var kwpUsed = Math.min(kwpRoof, yieldK>0 ? remainAfter/yieldK : 0);
+    var pv = {name:"طاقة شمسية على السطح", layer:"electrical",
+      eq:"kWp = الاستهلاك المتبقي ÷ 1650 (بحد سعة السطح ÷ 5.5)",
+      kwh: kwpUsed*yieldK, cost: kwpUsed*1000*num("pvW"),
+      note:"سعة السطح "+fmt(kwpRoof,0)+" kWp · المستخدم "+fmt(kwpUsed,0)+" kWp"};
+    pv.egp = pv.kwh*num("tariff"); pv.co2 = pv.kwh*num("ef");
+    pv.pb = (pv.cost>0 && pv.egp>0) ? pv.cost/pv.egp : NaN;
+    M.push(pv); savedTotal += pv.kwh;
 
     var after = Math.max(0, kwh-savedTotal);
     var pct = kwh>0 ? savedTotal/kwh*100 : 0;
@@ -380,6 +394,7 @@
       ["إنتاجية الكيلوواط", fmt(num("pvYield"),0)+" kWh/kWp·yr", "افتراض معلن — <span class='flag'>مش متحقق</span>"],
       ["ساعات التبريد المكافئة", fmt(coolH,0)+" h/yr", "افتراض معلن — <span class='flag'>مش متحقق</span>"],
       ["ساعات الإضاءة", fmt(lightH,0)+" h/yr", "افتراض معلن — <span class='flag'>مش متحقق</span>"],
+      ["نصيب الغلاف من حمل التبريد", fmt(envShare*100,0)+" %", "افتراض معلن — <span class='flag'>مش متحقق</span>"],
       ["5.5 m² لكل kWp", "5.5 m²/kWp", "قاعدة تصميم شائعة — <span class='flag'>مش متحقق</span>"],
       ["U للسقف قبل/بعد", "0.90 → 0.30 W/m²·K", "قيم تصميمية — <span class='flag'>مش متحقق</span>"],
       ["تكاليف البنود", "فاضية", "<span class='flag'>مش مسعّر</span> — تُدخل من السوق بتاريخه"]
@@ -411,7 +426,7 @@
   }
 
   ["area","floors","users","use","wwr","fh","tariff","ef","kwh","water","coolShare","waterPrice",
-   "wall","glass","hvac","light","heater","lightHours","coolHours","roofUse",
+   "wall","glass","hvac","light","heater","lightHours","coolHours","envShare","roofUse",
    "cWall","cRoof","cGlass","cLed","cHvac","cSolar","pvW","pvYield"].forEach(function(id){
     var el=$(id); if(!el) return;
     el.addEventListener("input",compute); el.addEventListener("change",compute);
